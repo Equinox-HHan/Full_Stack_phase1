@@ -71,14 +71,15 @@ class Perceptron:
         self.data_set=data_set
         self.bias=random.random()
         self.weights=np.random.random((1,len(self.data_set[0][0])))
-        
-    def sigmoid(self,z:float)->float:
-        base=1+np.exp(-z)
-        return 1/base
+
+    # 感知机的激活函数是阶跃函数    
+    def step(self,z:float)->float:
+        return 1 if z>=0 else 0
     
     def calculate_prob(self,x_list:np.ndarray)->float:
         z=np.dot(self.weights,x_list)+(-1)*self.bias
-        return self.sigmoid(z)
+        # 修改激活函数为阶跃函数
+        return self.step(z)
 
     def train(self)->None:
         for i in range(self.epochs):

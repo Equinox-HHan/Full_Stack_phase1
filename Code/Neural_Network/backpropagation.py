@@ -53,7 +53,9 @@ class BackPropagation:
                 y=np.array([sample[1]]).reshape(1,self.l)
 
                 _,y_pred=self.forward_calculate(X)
-                total_loss+=0.5*(y_pred-y)**2
+                # 注意这里的loss需要是单个数字
+                # 使用sum求和避免total_loss成为数组
+                total_loss+=0.5*np.sum((y_pred-y)**2)
                 self.back_propagation(X,y)
             record.append(total_loss/len(self.data_set))
         return record
